@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet type="text/xsl" href="/transform"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+      xmlns:owl="http://www.w3.org/2002/07/owl#"
+      xmlns:sh="http://www.w3.org/ns/shacl#"
+      xmlns:xhv="http://www.w3.org/1999/xhtml/vocab#"
+      xmlns:bibo="http://purl.org/ontology/bibo/"
+      xmlns:bs="http://purl.org/ontology/bibo/status/"
+      xmlns:ci="https://vocab.methodandstructure.com/content-inventory#"
+      xmlns:dcat="http://www.w3.org/ns/dcat#"
+      xmlns:dct="http://purl.org/dc/terms/"
+      xmlns:foaf="http://xmlns.com/foaf/0.1/"
+      xmlns:prov="http://www.w3.org/ns/prov#"
+      xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+      xmlns:vann="http://purl.org/vocab/vann/"
+      xmlns:tfo="https://vocab.methodandstructure.com/transformation#"
+      xmlns:iivv="https://vocab.methodandstructure.com/visualization#"
+      prefix="rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns# rdfs: http://www.w3.org/2000/01/rdf-schema# xsd: http://www.w3.org/2001/XMLSchema# owl: http://www.w3.org/2002/07/owl# sh: http://www.w3.org/ns/shacl# xhv: http://www.w3.org/1999/xhtml/vocab# bs: http://purl.org/ontology/bibo/status/ ci: https://vocab.methodandstructure.com/content-inventory# dcat: http://www.w3.org/ns/dcat# dct: http://purl.org/dc/terms/ foaf: http://xmlns.com/foaf/0.1/ prov: http://www.w3.org/ns/prov# skos: http://www.w3.org/2004/02/skos/core# bibo: http://purl.org/ontology/bibo/ vann: http://purl.org/vocab/vann/ tfo: https://vocab.methodandstructure.com/transformation# iivv: https://vocab.methodandstructure.com/visualization#"
+      vocab="http://www.w3.org/1999/xhtml/vocab#" xml:lang="en">
+  <head>
+    <title about="#" property="dct:title">Interactive Information Visualization Vocabulary</title>
+    <base href="https://vocab.methodandstructure.com/visualization"/>
+    <meta about="#" property="vann:preferredNamespacePrefix" content="iivv" datatype="xsd:token"/>
+    <link about="#" rel="rdfs:isDefinedBy bibo:uri" href="#"/>
+    <link rel="bibo:status" href="http://purl.org/ontology/bibo/status/draft"/>
+    <link rel="up top contents index" href="/"/>
+    <meta content="@doriantaylor" name="twitter:site"/>
+    <meta content="" name="twitter:title"/>
+    <meta content="" name="twitter:description"/>
+    <meta content="https://vocab.methodandstructure.com/asset/method-structure-close" name="twitter:image"/>
+  </head>
+  <body typeof="bibo:Specification">
+    <div rel="foaf:primaryTopic" resource="#" typeof="owl:Ontology">
+      <dl>
+        <dt>Author</dt>
+        <dd><a rel="dct:creator" href="https://doriantaylor.com/person/dorian-taylor#me" typeof="foaf:Person"><span property="foaf:name">Dorian Taylor</span></a></dd>
+        <dt>Created</dt>
+        <dd property="dct:created" datatype="xsd:dateTime" content="2026-12-23T05:38:28Z">December 22, 2026</dd>
+        <!--
+            <dt>Updated</dt>
+            <dd property="dct:modified" datatype="xsd:dateTime" content=""></dd>
+        -->
+        <dt>Namespace URI</dt>
+        <dd><a href="#"><code>https://vocab.methodandstructure.com/visualization#</code></a></dd>
+        <dt>Preferred Namespace Prefix</dt>
+        <dd><code about="#" property="vann:preferredNamespacePrefix" datatype="xsd:token">iivv</code></dd>
+      </dl>
+      <p><span property="rdfs:comment">The Interactive Information Visualization Vocabulary marshals the code, data, and relevant parameters involved in rendering such visualizations, as well as any code involved in manipulating said parameters via user input.</span> Precisely what it says on the tin.</p>
+      <p>The paradigm use case for this vocabulary is to organize a set of interactive <a href="https://en.wikipedia.org/wiki/Sparkline">sparklines</a> that are embedded in a user interface to represent specific parametrizations of mathematical functions, which in turn are fed into a dynamical model. This entails yoking together a number of functions and their respective parameters:</p>
+      <ul>
+        <li>The function that is the ultimate subject of the representation,</li>
+        <li>An alternate representation of the function for the display (e.g. suppose the function used in the model is a <abbr title="cumulative distribution function">CDF</abbr>, but we want to show its <abbr title="probability mass function">PMF</abbr>/<abbr title="probability density function">PDF</abbr> in the interface),</li>
+        <li>Any parameters these functions have in common,</li>
+        <li>Any <em>other</em> function that transduces user input into a parameter (sub)set,</li>
+        <li>Any additional tuning parameters for either the display or the input transduction.</li>
+      </ul>
+      <figure>
+        <pre><![CDATA[
+        ]]></pre>
+      </figure>
+    </div>
+    <section id="ch.classes" rel="dct:hasPart" resource="#ch.classes" typeof="bibo:Chapter">
+      <h2 property="dct:title">Classes</h2>
+      <section id="Visualization" rel="dct:hasPart" resource="#Visualization" typeof="owl:Class">
+        <h3><code property="rdfs:label">Visualization</code></h3>
+        <p property="rdfs:comment"><code>iivv:Visualization</code> is the central class of this vocabulary.</p>
+        <dl>
+          <dt>Properties:</dt>
+          <dd>a 
+          <dd><a rev="rdfs:domain" href="#position"><code>spv:position</code></a></dd>
+          <dd><a rev="rdfs:domain" href="#transition"><code>spv:transition</code></a></dd>
+        </dl>
+        <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+      </section>
+      <section id="Fork" rel="dct:hasPart" resource="#Fork" typeof="owl:Class">
+        <h3><code property="rdfs:label">Fork</code></h3>
+        <p property="rdfs:comment">Transitions between one <code>spv:State</code> and another are represented as a sequence of one or more <code>spv:Fork</code> entities.</p>
+        <aside role="note">
+          <p property="skos:note">By representing the transition probabilities as a binary tree, it is only necessary to check that the weight is a number between between 0 and 1 (or a function with a range thereof). Subsequent probabilities are calculated relative to the remaining probability mass <code>1 - p</code>.</p>
+        </aside>
+        <dl>
+          <dt>Properties:</dt>
+          <dd><a rev="rdfs:domain" href="#function"><code>spv:function</code></a></dd>
+          <dd><a rev="rdfs:domain" href="#p"><code>spv:p</code></a></dd>
+          <dd><a rev="rdfs:domain" href="#q"><code>spv:q</code></a></dd>
+          <dd><a rev="rdfs:domain" href="#weight"><code>spv:weight</code></a></dd>
+        </dl>
+        <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+      </section>
+      <section id="Function" rel="dct:hasPart" resource="#Function" typeof="owl:Class">
+        <h3><code property="rdfs:label">Function</code></h3>
+        <p property="rdfs:comment">A representation of a mathematical function.</p>
+        <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+      </section>
+    </section>
+    <section id="ch.properties" rel="dct:hasPart" resource="#ch.properties" typeof="bibo:Chapter">
+      <h2 property="dct:title">Properties</h2>
+      <section id="sec.states" rel="dct:hasPart" resource="#sec.states" typeof="ci:Section">
+        <h3 property="dct:title">State-Oriented</h3>
+        <section id="position" rel="dct:hasPart" resource="#position" typeof="owl:FunctionalProperty owl:DatatypeProperty">
+          <h4><code property="rdfs:label">position</code></h4>
+          <p property="rdfs:comment">Asserts the position of a <code>spv:State</code> within a serialized representation of its network, to sidestep inconsistencies in e.g. topological sorting algorithms.</p>
+          <dl>
+            <dt>Domain:</dt>
+            <dd><a rel="rdfs:domain" href="#State"><code>spv:State</code></a></dd>
+            <dt>Range:</dt>
+            <dd><a rel="rdfs:range" resource="xsd:positiveInteger" href="https://www.w3.org/TR/xmlschema11-2/#positiveInteger"><code>xsd:positiveInteger</code></a></dd>
+          </dl>
+          <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+        </section>
+        <section id="transition" rel="dct:hasPart" resource="#transition" typeof="owl:FunctionalProperty">
+          <h4><code property="rdfs:label">transition</code></h4>
+          <p property="rdfs:comment">Relates the <code>spv:State</code> to the root <code>spv:Fork</code> of the transition set.</p>
+          <aside role="note">
+            <p property="skos:note">If the transition is omitted, the state is interpreted as being absorbing.</p>
+          </aside>
+          <dl>
+            <dt>Domain:</dt>
+            <dd><a rel="rdfs:domain" href="#State"><code>spv:State</code></a></dd>
+            <dt>Range:</dt>
+            <dd><a rel="rdfs:range" href="#Fork"><code>spv:Fork</code></a></dd>
+            <!--
+            <dt>Maximum Cardinality:</dt>
+            <dd><code property="owl:maxCardinality" datatype="xsd:integer">1</code></dd>-->
+          </dl>
+          <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+        </section>
+      </section>
+      <section id="sec.transitions" rel="dct:hasPart" resource="#sec.transitions" typeof="ci:Section">
+        <h3 property="dct:title">Transition-Oriented</h3>
+        <section id="function" rel="dct:hasPart" resource="#function" typeof="owl:FunctionalProperty owl:ObjectProperty">
+          <h4><code property="rdfs:label">function</code></h4>
+          <p property="rdfs:comment">The weight of a transition sets the proximate probability of the transition being selected.</p>
+          <dl>
+            <dt>Domain:</dt>
+            <dd><a rel="rdfs:domain" href="#Fork"><code>spv:Fork</code></a></dd>
+            <dt>Range:</dt>
+            <dd><a rel="rdfs:range" href="#Function"><code>spv:Function</code></a></dd>
+          </dl>
+          <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+        </section>
+        <section id="p" rel="dct:hasPart" resource="#p" typeof="owl:ObjectProperty owl:FunctionalProperty">
+          <h4><code property="rdfs:label">p</code></h4>
+          <p property="rdfs:comment">Relates this transition's <code>spv:Fork</code> to the subsequent <code>spv:State</code> on the trial's success.</p>
+          <dl>
+            <dt>Domain:</dt>
+            <dd><a rel="rdfs:domain" href="#Fork"><code>spv:Fork</code></a></dd>
+            <dt>Range:</dt>
+            <dd><a rel="rdfs:range" href="#State"><code>spv:State</code></a></dd>
+          </dl>
+          <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+        </section>
+        <section id="q" rel="dct:hasPart" resource="#q" typeof="owl:ObjectProperty owl:FunctionalProperty">
+          <h4><code property="rdfs:label">q</code></h4>
+          <p property="rdfs:comment">Relates this transition's <code>spv:Fork</code> to either a subsequent <code>spv:State</code> or another <code>spv:Fork</code> on the trial's failure.</p>
+          <dl>
+            <dt>Domain:</dt>
+            <dd><a rel="rdfs:domain" href="#Fork"><code>spv:Fork</code></a></dd>
+            <dt>Range:</dt>
+            <dd rel="rdfs:range" resource="_:Epo5AUWO8dCDFWKlgyVTmI"><span rel="owl:unionOf" resource="_:ETSpgZ5_k7FmJOHZdDgpWK"> <a rel="rdf:first" href="#Fork"><code>spv:Fork</code></a> <span rel="rdf:rest" resource="_:EX3y_pOlyz9nU2l7pK5gjJ">&#x222a; <a rel="rdf:first" href="#State"><code>spv:State</code></a> <span rel="rdf:rest" resource="rdf:nil"></span></span></span></dd>
+          </dl>
+          <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+        </section>
+        <section id="weight" rel="dct:hasPart" resource="#weight" typeof="owl:FunctionalProperty owl:DatatypeProperty">
+          <h4><code property="rdfs:label">weight</code></h4>
+          <p property="rdfs:comment">The weight of a transition sets the proximate probability of the transition being selected.</p>
+          <dl>
+            <dt>Domain:</dt>
+            <dd><a rel="rdfs:domain" href="#Fork"><code>spv:Fork</code></a></dd>
+            <dt>Range:</dt>
+            <dd><a rel="rdfs:range" href="#unit-interval"><code>spv:unit-interval</code></a></dd>
+            <!--<dd rel="rdfs:range" resource="_:EpD6sfxd58krDpAiarhy4I"><span rel="owl:unionOf" resource="_:EfY1k4-jxkKNfr6QDSU0yI"> <a rel="rdf:first" href="#Function"><code>spv:Function</code></a> <span rel="rdf:rest" resource="_:EAgIIkfVYB5S3_f8yUt-4K">&#x222a; <a rel="rdf:first" href="#unit-interval"><code>spv:unit-interval</code></a> <span rel="rdf:rest" resource="rdf:nil"></span></span></span></dd>-->
+          </dl>
+          <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+        </section>
+      </section>
+    </section>
+    <section id="ch.datatypes" rel="dct:hasPart" resource="#ch.datatypes" typeof="bibo:Chapter">
+      <h2 property="dct:title">Data Types</h2>
+      <section id="unit-interval" rel="dct:hasPart" resource="#unit-interval" typeof="rdfs:Datatype">
+        <h3><code property="rdfs:label">unit-interval</code></h3>
+        <p property="rdfs:comment">A data type that represents the unit interval from 0 to 1.</p>
+        <dl>
+          <dt>Subtype of:</dt>
+          <dd><a rel="rdfs:subClassOf" resource="xsd:decimal" href="https://www.w3.org/TR/xmlschema11-2/#decimal"><code>xsd:decimal</code></a></dd>
+          <dt>Span:</dt>
+          <dd rel="owl:equivalentClass" resource="_:EpCD2W9Dsz28FTxKOY56bI" typeof="rdfs:Datatype">
+            <code rel="owl:withRestrictions" resource="_:E0n4s6D1ae-uSR3kXASJSL">[<span rel="rdf:first"><span property="xsd:minInclusive" datatype="xsd:decimal">0</span></span><span rel="rdf:rest" resource="_:EQhWEA-qTMWPDYxjT4RfsI">, <span rel="rdf:first"><span property="xsd:maxInclusive" datatype="xsd:decimal">1</span></span><span rel="rdf:rest" resource="rdf:nil">]</span></span></code>
+            <span rel="owl:onDatatype" resource="xsd:decimal"></span>
+          </dd>
+        </dl>
+        <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+      </section>
+    </section>
+  </body>
+</html>
