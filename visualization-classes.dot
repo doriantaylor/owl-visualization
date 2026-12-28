@@ -1,0 +1,38 @@
+digraph {
+    graph [bgcolor=transparent,rankdir=LR];
+    node [shape=box,color="#000000",fontcolor="#000000",fontname="Lucida Grande, Lucida Sans Unicode, sans-serif"];
+    edge [color="#000000",fontcolor="#000000",fontname="Lucida Grande, Lucida Sans Unicode, sans-serif"];
+
+    // third-party classes
+
+    subgraph {
+        node [style=dashed];
+    }
+
+    // our classes
+
+    // our datatypes
+    subgraph {
+        node [shape=note];
+    }
+
+    // third-party datatypes
+    subgraph {
+        node [shape=note,style=dashed];
+    }
+
+    subgraph {
+        edge [style=dashed, label="owl:onDatatype"];
+    }
+
+    // subclass relations
+
+    subgraph {
+        edge [style=dashed, label="rdfs:subClassOf"];
+    }
+    subgraph {
+        edge [style=dashed];
+    }
+
+    // main relations
+}
