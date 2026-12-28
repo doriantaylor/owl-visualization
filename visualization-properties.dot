@@ -6,12 +6,18 @@ digraph {
     // third-party classes
     subgraph {
         node [shape=box, style=dashed];
-    }
+        // qb_DataSet [label="qb:DataSet", target="_parent", href="https://www.w3.org/TR/vocab-data-cube/#datasets"];
+        // qb_ObservationGroup [label="qb:ObservationGroup", target="_parent", href="https://www.w3.org/TR/vocab-data-cube/#slices"];
+        tfo_Function [label="tfo:Function", target="_parent", href="https://vocab.methodandstructure.com/transformation#Function"];
+        tfo_Partial [label="tfo:Partial", target="_parent", href="https://vocab.methodandstructure.com/transformation#Partial"];    }
 
     // our classes
 
     subgraph {
         node [shape=box, style=""];
+        iivv_View [label="iivv:View", target="_parent", href="https://vocab.methodandstructure.com/visualization#View"];
+        // iivv_DataView [label="iivv:DataView", target="_parent", href="https://vocab.methodandstructure.com/visualization#DataView"];
+        // iivv_FunctionView [label="iivv:FunctionView", target="_parent", href="https://vocab.methodandstructure.com/visualization#FunctionView"];
     }
 
     // our datatypes
@@ -27,20 +33,32 @@ digraph {
 
     subgraph {
         node [style="dashed,rounded"];
+        dct_subject [label="dct:subject", target="_parent", href="https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#subject"];
     }
 
     // our properties
+    iivv_display [label="iivv:display", target="_parent", href="https://vocab.methodandstructure.com/visualization#display"];
+    iivv_input [label="iivv:input", target="_parent", href="https://vocab.methodandstructure.com/visualization#input"];
+    iivv_subject [label="iivv:subject", target="_parent", href="https://vocab.methodandstructure.com/visualization#subject"];
 
     // relations
     subgraph {
         edge [style=dashed, label="rdfs:subPropertyOf"];
+        iivv_subject -> dct_subject;
     }
 
     subgraph {
         edge [style=dashed, dir=back, label="rdfs:domain"];
+        iivv_display -> iivv_View;
+        iivv_input -> iivv_View;
+        iivv_subject -> iivv_View;
     }
 
     subgraph {
         edge [style=dashed, label="rdfs:range"];
+        iivv_display -> tfo_Function;
+        iivv_display -> tfo_Partial;
+        iivv_input   -> tfo_Function;
+        iivv_input   -> tfo_Partial;
     }
 }

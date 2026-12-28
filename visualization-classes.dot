@@ -7,9 +7,16 @@ digraph {
 
     subgraph {
         node [style=dashed];
+        qb_DataSet [label="qb:DataSet", target="_parent", href="https://www.w3.org/TR/vocab-data-cube/#datasets"];
+        qb_ObservationGroup [label="qb:ObservationGroup", target="_parent", href="https://www.w3.org/TR/vocab-data-cube/#slices"];
+        tfo_Function [label="tfo:Function", target="_parent", href="https://vocab.methodandstructure.com/transformation#Function"];
+        tfo_Partial [label="tfo:Partial", target="_parent", href="https://vocab.methodandstructure.com/transformation#Partial"];
     }
 
     // our classes
+    iivv_View [label="iivv:View", target="_parent", href="https://vocab.methodandstructure.com/visualization#View"];
+    iivv_DataView [label="iivv:DataView", target="_parent", href="https://vocab.methodandstructure.com/visualization#DataView"];
+    iivv_FunctionView [label="iivv:FunctionView", target="_parent", href="https://vocab.methodandstructure.com/visualization#FunctionView"];
 
     // our datatypes
     subgraph {
@@ -29,10 +36,25 @@ digraph {
 
     subgraph {
         edge [style=dashed, label="rdfs:subClassOf"];
+        iivv_DataView -> iivv_View;
+        iivv_FunctionView -> iivv_View;
     }
     subgraph {
         edge [style=dashed];
     }
 
     // main relations
+    subgraph {
+        edge [label="iivv:display,\niivv:input", concentrate=true];
+        iivv_View -> tfo_Function;
+        iivv_View -> tfo_Partial;
+    }
+
+    subgraph {
+        edge [label="iivv:subject", concentrate=true];
+        iivv_DataView -> qb_DataSet;
+        iivv_DataView -> qb_ObservationGroup;
+        iivv_FunctionView -> tfo_Function;
+        iivv_FunctionView -> tfo_Partial;
+    }
 }

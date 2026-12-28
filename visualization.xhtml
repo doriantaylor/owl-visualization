@@ -15,11 +15,12 @@
       xmlns:dct="http://purl.org/dc/terms/"
       xmlns:foaf="http://xmlns.com/foaf/0.1/"
       xmlns:prov="http://www.w3.org/ns/prov#"
+      xmlns:qb="http://purl.org/linked-data/cube#"
       xmlns:skos="http://www.w3.org/2004/02/skos/core#"
       xmlns:vann="http://purl.org/vocab/vann/"
       xmlns:tfo="https://vocab.methodandstructure.com/transformation#"
       xmlns:iivv="https://vocab.methodandstructure.com/visualization#"
-      prefix="rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns# rdfs: http://www.w3.org/2000/01/rdf-schema# xsd: http://www.w3.org/2001/XMLSchema# owl: http://www.w3.org/2002/07/owl# sh: http://www.w3.org/ns/shacl# xhv: http://www.w3.org/1999/xhtml/vocab# bs: http://purl.org/ontology/bibo/status/ ci: https://vocab.methodandstructure.com/content-inventory# dcat: http://www.w3.org/ns/dcat# dct: http://purl.org/dc/terms/ foaf: http://xmlns.com/foaf/0.1/ prov: http://www.w3.org/ns/prov# skos: http://www.w3.org/2004/02/skos/core# bibo: http://purl.org/ontology/bibo/ vann: http://purl.org/vocab/vann/ tfo: https://vocab.methodandstructure.com/transformation# iivv: https://vocab.methodandstructure.com/visualization#"
+      prefix="rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns# rdfs: http://www.w3.org/2000/01/rdf-schema# xsd: http://www.w3.org/2001/XMLSchema# owl: http://www.w3.org/2002/07/owl# sh: http://www.w3.org/ns/shacl# xhv: http://www.w3.org/1999/xhtml/vocab# bibo: http://purl.org/ontology/bibo/ bs: http://purl.org/ontology/bibo/status/ ci: https://vocab.methodandstructure.com/content-inventory# dcat: http://www.w3.org/ns/dcat# dct: http://purl.org/dc/terms/ foaf: http://xmlns.com/foaf/0.1/ prov: http://www.w3.org/ns/prov# qb: http://purl.org/linked-data/cube# skos: http://www.w3.org/2004/02/skos/core# vann: http://purl.org/vocab/vann/ tfo: https://vocab.methodandstructure.com/transformation# iivv: https://vocab.methodandstructure.com/visualization#"
       vocab="http://www.w3.org/1999/xhtml/vocab#" xml:lang="en">
   <head>
     <title about="#" property="dct:title">Interactive Information Visualization Vocabulary</title>
@@ -50,70 +51,160 @@
         <dd><code about="#" property="vann:preferredNamespacePrefix" datatype="xsd:token">iivv</code></dd>
       </dl>
       <p><span property="rdfs:comment">The Interactive Information Visualization Vocabulary marshals the code, data, and relevant parameters involved in rendering such visualizations, as well as any code involved in manipulating said parameters via user input.</span> Precisely what it says on the tin.</p>
-      <p>The paradigm use case for this vocabulary is to organize a set of interactive <a href="https://en.wikipedia.org/wiki/Sparkline">sparklines</a> that are embedded in a user interface to represent specific parametrizations of mathematical functions, which in turn are fed into a dynamical model. This entails yoking together a number of functions and their respective parameters:</p>
+      <p>The motivating use case for this vocabulary is to organize the constituent parts of a set of interactive <a href="https://en.wikipedia.org/wiki/Sparkline">sparklines</a> that are embedded in a user interface, that represent specific parametrizations of mathematical functions, which in turn are fed into a dynamical model. This entails yoking together a number of functions and their respective parameters:</p>
       <ul>
         <li>The function that is the ultimate subject of the representation,</li>
-        <li>An alternate representation of the function for the display (e.g. suppose the function used in the model is a <abbr title="cumulative distribution function">CDF</abbr>, but we want to show its <abbr title="probability mass function">PMF</abbr>/<abbr title="probability density function">PDF</abbr> in the interface),</li>
+        <li>An alternate representation of the function for the display (e.g. suppose the function used in the model is a <a href="https://en.wikipedia.org/wiki/Cumulative_distribution_function"><abbr title="cumulative distribution function">CDF</abbr></a> or <a href="https://en.wikipedia.org/wiki/Failure_rate#Hazard_rate">hazard function</a>, but we want to show its <a href="https://en.wikipedia.org/wiki/Probability_mass_function"><abbr title="probability mass function">PMF</abbr></a>/<a href="https://en.wikipedia.org/wiki/Probability_density_function"><abbr title="probability density function">PDF</abbr></a> in the interface),</li>
         <li>Any parameters these functions have in common,</li>
-        <li>Any <em>other</em> function that transduces user input into a parameter (sub)set,</li>
-        <li>Any additional tuning parameters for either the display or the input transduction.</li>
+        <li>Any <em>other</em> function that transforms user input into a parameter (sub)set,</li>
+        <li>Any additional tuning parameters for either the display or the input transformation.</li>
       </ul>
       <aside role="note">
         <p>The <q>visualizations</q> in this information visualization ontology need not strictly be visual. The same ontology could just as easily describe an aural, haptic, or even some exotic multimodal experience.</p>
       </aside>
+      <p>This vocabulary leans heavily on the <a rel="owl:imports" href="transformation#" typeof="owl:Ontology">Transformation Functions Ontology</a> for the actual function and parameter definitions, as well as the <a rel="owl:imports" resource="qb:" href="https://www.w3.org/TR/vocab-data-cube/"><abbr>W3C</abbr> Data Cube Vocabulary</a> for representations of data.</p>
       <!--
-      <figure>
-        <pre><![CDATA[
-        ]]></pre>
-      </figure>-->
+          <figure>
+          <pre><![CDATA[
+          ]]></pre>
+          </figure>-->
     </div>
     <section id="ch.classes" rel="dct:hasPart" resource="#ch.classes" typeof="bibo:Chapter">
       <h2 property="dct:title">Classes</h2>
-      <section id="Visualization" rel="dct:hasPart" resource="#Visualization" typeof="owl:Class">
-        <h3><code property="rdfs:label">Visualization</code></h3>
-        <p property="rdfs:comment"><code>iivv:Visualization</code> is the central class of this vocabulary.</p>
+      <figure>
+        <object data="visualization-classes.svg" type="image/svg+xml">
+          <img src="visualization-classes.png" alt=""/>
+        </object>
+      </figure>
+      <section id="View" rel="dct:hasPart" resource="#View" typeof="owl:Class">
+        <h3><code property="rdfs:label">View</code></h3>
+        <p property="rdfs:comment">The <code>iivv:View</code> relates a subject resource to a set of functions that, respectively, display and manipulate the display and/or the subject itself.</p>
         <dl>
           <dt>Properties:</dt>
-          <!--<dd><a rev="</dd>-->
-          <dd/>
+          <dd><a rev="rdfs:domain" href="#display"><code>iivv:display</code></a></dd>
+          <dd><a rev="rdfs:domain" href="#input"><code>iivv:input</code></a></dd>
+          <dd><a rev="rdfs:domain" href="#subject"><code>iivv:subject</code></a></dd>
+        </dl>
+        <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+      </section>
+      <section id="DataView" rel="dct:hasPart" resource="#DataView" typeof="owl:Class">
+        <h3><code property="rdfs:label">DataView</code></h3>
+        <p property="rdfs:comment">An <code>iivv:DataView</code> is a representation of some instance data.</p>
+        <dl>
+          <dt>Subclass of:</dt>
+          <dd><a rel="rdfs:subClassOf" href="#View"><code>iivv:View</code></a></dd>
+          <dt>Property restrictions:</dt>
+          <dd rel="rdfs:subClassOf" resource="_:Ee8l0L4WECD7iR_7PSiXCL">
+            <a rel="owl:onProperty" href="#subject"><code>iivv:subject</code></a>
+            &#x2208;
+            <span rel="owl:allValuesFrom">
+              <span about="_:E7NB_lq9oipYKqeQF_6gnK" rel="owl:unionOf" resource="_:EPzLyFZCu9qQnp3TFplueJ">(<a rel="rdf:first" resource="qb:DataSet" href="https://www.w3.org/TR/vocab-data-cube/#datasets"><code>qb:DataSet</code></a>
+              <span rel="rdf:rest" resource="_:Eg9j0WGB2mOEsI3dLI75AK">&#x222a;
+              <a rel="rdf:first" resource="qb:ObservationGroup" href="https://www.w3.org/TR/vocab-data-cube/#slices"><code>qb:ObservationGroup</code></a><span rel="rdf:rest" resource="rdf:nil">)</span>
+              </span>
+              </span>
+            </span>
+          </dd>
+        </dl>
+        <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+      </section>
+      <section id="FunctionView" rel="dct:hasPart" resource="#FunctionView" typeof="owl:Class">
+        <h3><code property="rdfs:label">FunctionView</code></h3>
+        <p property="rdfs:comment">An <code>iivv:FunctionView</code> represents a mathematical function.</p>
+        <dl>
+          <dt>Subclass of:</dt>
+          <dd><a rel="rdfs:subClassOf" href="#View"><code>iivv:View</code></a></dd>
+          <dt>Property restrictions:</dt>
+          <dd rel="rdfs:subClassOf" resource="_:ELrRIsTq37QXsf6iBEYuiK">
+            <a rel="owl:onProperty" href="#subject"><code>iivv:subject</code></a>
+            &#x2208;
+            <span rel="owl:allValuesFrom">
+              <span about="_:E1Aj35BxvENrMFDmiQqUII" rel="owl:unionOf" resource="_:Ev3OowHIYV-7-K3wHLIqgI">(<a rel="rdf:first" href="transformation#Function"><code>tfo:Function</code></a>
+              <span rel="rdf:rest" resource="_:EaYjRwN2_7DnffecaRY7PI">&#x222a;
+              <a rel="rdf:first" href="transformation#Partial"><code>tfo:Partial</code></a><span rel="rdf:rest" resource="rdf:nil">)</span>
+              </span></span>
+            </span>
+          </dd>
         </dl>
         <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
       </section>
     </section>
     <section id="ch.properties" rel="dct:hasPart" resource="#ch.properties" typeof="bibo:Chapter">
       <h2 property="dct:title">Properties</h2>
-        <section id="transition" rel="dct:hasPart" resource="#transition" typeof="owl:FunctionalProperty">
-          <h3><code property="rdfs:label">transition</code></h3>
-          <p property="rdfs:comment">Relates the <code>spv:State</code> to the root <code>spv:Fork</code> of the transition set.</p>
-          <aside role="note">
-            <p property="skos:note">If the transition is omitted, the state is interpreted as being absorbing.</p>
-          </aside>
-          <dl>
-            <dt>Domain:</dt>
-            <dd><a rel="rdfs:domain" href="#State"><code>spv:State</code></a></dd>
-            <dt>Range:</dt>
-            <dd><a rel="rdfs:range" href="#Fork"><code>spv:Fork</code></a></dd>
-          </dl>
-          <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
-        </section>
-    </section>
-    <!--
-    <section id="ch.datatypes" rel="dct:hasPart" resource="#ch.datatypes" typeof="bibo:Chapter">
-      <h2 property="dct:title">Data Types</h2>
-      <section id="unit-interval" rel="dct:hasPart" resource="#unit-interval" typeof="rdfs:Datatype">
-        <h3><code property="rdfs:label">unit-interval</code></h3>
-        <p property="rdfs:comment">A data type that represents the unit interval from 0 to 1.</p>
+      <figure>
+        <object data="visualization-properties.svg" type="image/svg+xml">
+          <img src="visualization-properties.png" alt=""/>
+        </object>
+      </figure>
+      <section id="display" rel="dct:hasPart" resource="#display" typeof="owl:ObjectProperty owl:FunctionalProperty">
+        <h3><code property="rdfs:label">display</code></h3>
+        <p property="rdfs:comment">The view's display function.</p>
         <dl>
-          <dt>Subtype of:</dt>
-          <dd><a rel="rdfs:subClassOf" resource="xsd:decimal" href="https://www.w3.org/TR/xmlschema11-2/#decimal"><code>xsd:decimal</code></a></dd>
-          <dt>Span:</dt>
-          <dd rel="owl:equivalentClass" resource="_:EpCD2W9Dsz28FTxKOY56bI" typeof="rdfs:Datatype">
-            <code rel="owl:withRestrictions" resource="_:E0n4s6D1ae-uSR3kXASJSL">[<span rel="rdf:first"><span property="xsd:minInclusive" datatype="xsd:decimal">0</span></span><span rel="rdf:rest" resource="_:EQhWEA-qTMWPDYxjT4RfsI">, <span rel="rdf:first"><span property="xsd:maxInclusive" datatype="xsd:decimal">1</span></span><span rel="rdf:rest" resource="rdf:nil">]</span></span></code>
-            <span rel="owl:onDatatype" resource="xsd:decimal"></span>
+          <dt>Domain:</dt>
+          <dd><a rel="rdfs:domain" href="#View"><code>iivv:View</code></a></dd>
+          <dt>Range:</dt>
+          <dd rel="rdfs:range">
+            <span about="_:EHN9UHAfTfcf-FIqJWKD1J" rel="owl:unionOf" resource="_:Ev_ZTZ1dK7rtwjZjF_vZJL">(<a rel="rdf:first" href="transformation#Function"><code>tfo:Function</code></a>
+            <span rel="rdf:rest" resource="_:EYS6GjFo7SKeKF-ndBKtrI">&#x222a;
+            <a rel="rdf:first" href="transformation#Partial"><code>tfo:Partial</code></a><span rel="rdf:rest" resource="rdf:nil">)</span>
+            </span></span>
           </dd>
         </dl>
         <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
       </section>
-    </section>-->
+      <section id="input" rel="dct:hasPart" resource="#input" typeof="owl:ObjectProperty owl:FunctionalProperty">
+        <h3><code property="rdfs:label">input</code></h3>
+        <p property="rdfs:comment">The view's input transformation function.</p>
+        <dl>
+          <dt>Domain:</dt>
+          <dd><a rel="rdfs:domain" href="#View"><code>iivv:View</code></a></dd>
+          <dt>Range:</dt>
+          <dd rel="rdfs:range">
+            <span about="_:Ee-udR9OX6x7JqCryB16tJ" rel="owl:unionOf" resource="_:ENZuOEhoezYEqhDnPhunUI">(<a rel="rdf:first" href="transformation#Function"><code>tfo:Function</code></a>
+            <span rel="rdf:rest" resource="_:EK4dkUpSZ2yQU4HfQbt-6I">&#x222a;
+            <a rel="rdf:first" href="transformation#Partial"><code>tfo:Partial</code></a><span rel="rdf:rest" resource="rdf:nil">)</span>
+            </span></span>
+          </dd>
+        </dl>
+        <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+      </section>
+      <section id="subject" rel="dct:hasPart" resource="#subject" typeof="owl:ObjectProperty owl:FunctionalProperty">
+        <h3><code property="rdfs:label">subject</code></h3>
+        <p property="rdfs:comment">The view's subject resource.</p>
+        <dl>
+          <dt>Domain:</dt>
+          <dd><a rel="rdfs:domain" href="#View"><code>iivv:View</code></a></dd>
+          <dt>Subproperty of:</dt>
+          <dd><a rel="rdfs:subPropertyOf" resource="dct:subject" href="https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#subject"><code>dct:subject</code></a></dd>
+        </dl>
+        <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+      </section>
+    </section>
+    <!--
+        <section id="ch.datatypes" rel="dct:hasPart" resource="#ch.datatypes" typeof="bibo:Chapter">
+        <h2 property="dct:title">Data Types</h2>
+        <section id="unit-interval" rel="dct:hasPart" resource="#unit-interval" typeof="rdfs:Datatype">
+        <h3><code property="rdfs:label">unit-interval</code></h3>
+        <p property="rdfs:comment">A data type that represents the unit interval from 0 to 1.</p>
+        <dl>
+        <dt>Subtype of:</dt>
+        <dd><a rel="rdfs:subClassOf" resource="xsd:decimal" href="https://www.w3.org/TR/xmlschema11-2/#decimal"><code>xsd:decimal</code></a></dd>
+        <dt>Span:</dt>
+        <dd rel="owl:equivalentClass" resource="_:EpCD2W9Dsz28FTxKOY56bI" typeof="rdfs:Datatype">
+        <code rel="owl:withRestrictions" resource="_:E0n4s6D1ae-uSR3kXASJSL">[<span rel="rdf:first"><span property="xsd:minInclusive" datatype="xsd:decimal">0</span></span><span rel="rdf:rest" resource="_:EQhWEA-qTMWPDYxjT4RfsI">, <span rel="rdf:first"><span property="xsd:maxInclusive" datatype="xsd:decimal">1</span></span><span rel="rdf:rest" resource="rdf:nil">]</span></span></code>
+        <span rel="owl:onDatatype" resource="xsd:decimal"></span>
+        </dd>
+        </dl>
+        <p><a rel="rdfs:isDefinedBy" href="#">Back to Top</a></p>
+        </section>
+        </section>-->
+    <section id="ch.references" rel="dct:hasPart" resource="#ch.references" typeof="bibo:Chapter">
+      <h2 property="dct:title">References</h2>
+      <ul rel="dct:hasPart">
+        <li><a resource="dct:" href="https://www.dublincore.org/specifications/dublin-core/dcmi-terms/"><span property="dct:title" rev="owl:imports" resource="#"><abbr>DCMI</abbr> Metadata Terms</span></a></li>
+        <li><a resource="qb:" href="https://www.w3.org/TR/vocab-data-cube/"><span property="dct:title" rev="owl:imports" resource="#">The <abbr>RDF</abbr> Data Cube Vocabulary</span></a></li>
+        <li><a href="transformation#"><span property="dct:title" rev="owl:imports" resource="#">The Transformation Functions Ontology</span></a></li>
+      </ul>
+    </section>
   </body>
 </html>
