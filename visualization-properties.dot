@@ -38,7 +38,7 @@ digraph {
 
     // our properties
     iivv_display [label="iivv:display", target="_parent", href="https://vocab.methodandstructure.com/visualization#display"];
-    iivv_input [label="iivv:input", target="_parent", href="https://vocab.methodandstructure.com/visualization#input"];
+    iivv_gesture [label="iivv:gesture", target="_parent", href="https://vocab.methodandstructure.com/visualization#gesture"];
     iivv_subject [label="iivv:subject", target="_parent", href="https://vocab.methodandstructure.com/visualization#subject"];
 
     // relations
@@ -50,7 +50,7 @@ digraph {
     subgraph {
         edge [style=dashed, dir=back, label="rdfs:domain"];
         iivv_display -> iivv_View;
-        iivv_input -> iivv_View;
+        iivv_gesture -> iivv_View;
         iivv_subject -> iivv_View;
     }
 
@@ -58,7 +58,7 @@ digraph {
         edge [style=dashed, label="rdfs:range"];
         iivv_display -> tfo_Function;
         iivv_display -> tfo_Partial;
-        iivv_input   -> tfo_Function;
-        iivv_input   -> tfo_Partial;
+        iivv_gesture -> tfo_Function;
+        iivv_gesture -> tfo_Partial;
     }
 }

@@ -82,8 +82,8 @@ Properties:
 <a href="https://vocab.methodandstructure.com/visualization#display"
 rev="rdfs:domain"><code>iivv:display</code></a>
 
-<a href="https://vocab.methodandstructure.com/visualization#input"
-rev="rdfs:domain"><code>iivv:input</code></a>
+<a href="https://vocab.methodandstructure.com/visualization#gesture"
+rev="rdfs:domain"><code>iivv:gesture</code></a>
 
 <a href="https://vocab.methodandstructure.com/visualization#subject"
 rev="rdfs:domain"><code>iivv:subject</code></a>
@@ -186,12 +186,14 @@ rel="rdfs:isDefinedBy">Back to Top</a>
 
 </div>
 
-<div id="input" class="section" rel="dct:hasPart" resource="#input"
+<div id="gesture" class="section" rel="dct:hasPart" resource="#gesture"
 typeof="owl:ObjectProperty owl:FunctionalProperty">
 
-### `input`
+### `gesture`
 
-The view's input transformation function.
+Identifies the function that transforms a discrete gesture from user
+input (e.g., a delta of pointer coordinates) into an updated parameter
+set.
 
 Domain:  
 <a href="https://vocab.methodandstructure.com/visualization#View"

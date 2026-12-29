@@ -45,7 +45,7 @@ digraph {
 
     // main relations
     subgraph {
-        edge [label="iivv:display,\niivv:input", concentrate=true];
+        edge [label="iivv:display,\niivv:gesture", concentrate=true];
         iivv_View -> tfo_Function;
         iivv_View -> tfo_Partial;
     }
